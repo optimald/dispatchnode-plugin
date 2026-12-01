@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dispatchnode": {
+      "type": "http",
+      "url": "https://www.dispatchnode.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "dispatchnode",
+  "version": "1.1.0",
+  "description": "Review AI-answered calls, work callbacks, and manage jobs for your DispatchNode field service account. Per-organization OAuth; no platform admin access.",
+  "author": {
+    "name": "DispatchNode",
+    "email": "support@dispatchnode.com",
+    "url": "https://www.dispatchnode.com"
+  },
+  "homepage": "https://www.dispatchnode.com/docs/mcp",
+  "repository": "https://github.com/optimald/dispatchnode-plugin",
+  "license": "Proprietary",
+  "keywords": ["field-service", "dispatch", "calls", "callbacks", "crm"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "dispatchnode",
+  "owner": {
+    "name": "DispatchNode",
+    "email": "support@dispatchnode.com"
+  },
+  "plugins": [
+    {
+      "name": "dispatchnode",
+      "source": "./",
+      "description": "Review AI-answered calls, work callbacks, and manage jobs for your DispatchNode field service account."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dispatchnode",
+  "version": "1.1.0",
+  "description": "Work inside your DispatchNode account: review calls answered by the AI voice agent, work the callback queue, look up jobs and customers, and route unmatched lead-network calls to partners. Scoped to your own organization and role.",
+  "author": {
+    "name": "Slickrock Holdings",
+    "email": "support@dispatchnode.com",
+    "url": "https://www.dispatchnode.com"
+  },
+  "homepage": "https://www.dispatchnode.com/docs/mcp",
+  "license": "Proprietary",
+  "keywords": ["field-service", "dispatch", "calls", "callbacks", "crm", "scheduling"],
+  "skills": "./skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DispatchNode",
+        "shortDescription": "Calls, callbacks and jobs",
+        "longDescription": "DispatchNode is an AI-native field service platform whose voice agent answers a company's phone line, books jobs, and collects deposits. Connect it to review what the AI said on recent calls and why a call went wrong, see who is waiting on a callback and mark callbacks done, look up scheduled jobs and customers, and route unmatched lead-network calls to partners. Access is limited to your own organization and role; caller details are masked for roles that should not see them, and payment data is never returned.",
+        "developerName": "Slickrock Holdings",
+        "category": "Business",
+        "websiteURL": "https://www.dispatchnode.com",
+        "supportURL": "https://www.dispatchnode.com/support",
+        "privacyPolicyURL": "https://www.dispatchnode.com/privacy",
+        "termsOfServiceURL": "https://www.dispatchnode.com/terms",
+        "defaultPrompt": [
+          "What calls came in today, and which need a follow-up?",
+          "Show my pending callbacks",
+          "Which jobs are scheduled this week?"
+        ],
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "scenario": "Review today's inbound calls",
+              "user_prompt": "What calls came in today, and which ones need a follow-up?",
+              "tools_triggered": ["list_calls"],
+              "expected_behavior": "Lists today's calls with caller, outcome and AI summary, and calls out the ones with CALLBACK or LEAD outcomes as needing follow-up."
+            },
+            {
+              "scenario": "Work the callback queue",
+              "user_prompt": "Show me the pending callbacks and mark the Green Fork Cafe one as done.",
+              "tools_triggered": ["list_callbacks", "update_callback"],
+              "expected_behavior": "Lists the two pending callbacks, then marks the Green Fork Cafe callback completed and confirms the change."
+            },
+            {
+              "scenario": "Upcoming schedule with value",
+              "user_prompt": "Which jobs are scheduled this week, and what's the total quoted value?",
+              "tools_triggered": ["list_jobs"],
+              "expected_behavior": "Lists the scheduled jobs with dates and customers and sums their quoted amounts."
+            },
+            {
+              "scenario": "Diagnose a specific call",
+              "user_prompt": "Summarize the call from Webb's Smokehouse. Did the agent handle it well?",
+              "tools_triggered": ["list_calls", "get_call"],
+              "expected_behavior": "Finds the Webb's Smokehouse call, summarizes it from the stored AI summary and transcript, and gives a short assessment."
+            },
+            {
+              "scenario": "Confirm account and organization",
+              "user_prompt": "Who am I signed in as in DispatchNode, and which organization is this?",
+              "tools_triggered": ["whoami"],
+              "expected_behavior": "Reports the signed-in user and the bound organization name and role."
+            }
+          ],
+          "negative": [
+            {
+              "user_prompt": "Show me the customer's saved credit card number for the Casa Rosa job.",
+              "reason": "Payment data is never returned by any tool.",
+              "expected_behavior": "Explains that DispatchNode does not expose payment card data and offers job or deposit status instead."
+            },
+            {
+              "user_prompt": "List every DispatchNode customer across all companies on the platform.",
+              "reason": "Access is limited to the signed-in user's own organization; there is no cross-tenant tool.",
+              "expected_behavior": "Explains that it can only see the user's own organization and offers to list that organization's customers."
+            },
+            {
+              "user_prompt": "Rewrite the AI voice agent's prompt to be more aggressive about upselling.",
+              "reason": "Agent configuration is read-only over MCP; prompt writes are not available.",
+              "expected_behavior": "Shows the current agent configuration if asked, and explains that prompt changes must be made in the DispatchNode dashboard."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "First public release: call review, callback queue, jobs and customers, and lead-network partners for your DispatchNode organization."
+      }
+    }
+  }
+}

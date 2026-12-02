@@ -68,4 +68,4 @@ Prompt and agent **writes** are not available over MCP. Payment data is never re
 
 ## License
 
-Proprietary — Slickrock Holdings.
+Proprietary — Slick Rock Holdings, LLC.

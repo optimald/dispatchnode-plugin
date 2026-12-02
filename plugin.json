@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "Work inside your DispatchNode account: review calls answered by the AI voice agent, work the callback queue, look up jobs and customers, and route unmatched lead-network calls to partners. Scoped to your own organization and role.",
   "author": {
-    "name": "Slickrock Holdings",
+    "name": "Slick Rock Holdings, LLC",
     "email": "support@dispatchnode.com",
     "url": "https://www.dispatchnode.com"
   },
@@ -18,7 +18,7 @@
         "displayName": "DispatchNode",
         "shortDescription": "Calls, callbacks and jobs",
         "longDescription": "DispatchNode is an AI-native field service platform whose voice agent answers a company's phone line, books jobs, and collects deposits. Connect it to review what the AI said on recent calls and why a call went wrong, see who is waiting on a callback and mark callbacks done, look up scheduled jobs and customers, and route unmatched lead-network calls to partners. Access is limited to your own organization and role; caller details are masked for roles that should not see them, and payment data is never returned.",
-        "developerName": "Slickrock Holdings",
+        "developerName": "Slick Rock Holdings, LLC",
         "category": "Business",
         "websiteURL": "https://www.dispatchnode.com",
         "supportURL": "https://www.dispatchnode.com/support",

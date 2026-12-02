@@ -10,5 +10,12 @@
   "homepage": "https://www.dispatchnode.com/docs/mcp",
   "repository": "https://github.com/optimald/dispatchnode-plugin",
   "license": "Proprietary",
-  "keywords": ["field-service", "dispatch", "calls", "callbacks", "crm"]
+  "keywords": [
+    "field-service",
+    "dispatch",
+    "calls",
+    "callbacks",
+    "crm"
+  ],
+  "logo": "assets/logo.png"
 }

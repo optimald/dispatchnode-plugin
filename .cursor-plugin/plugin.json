@@ -17,6 +17,6 @@
     "calls",
     "oauth"
   ],
-  "logo": "logo.svg",
+  "logo": "assets/logo.png",
   "skills": "./skills"
 }
